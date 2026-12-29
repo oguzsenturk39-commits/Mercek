@@ -1,0 +1,9 @@
+{
+  "mode": "approval_required",
+  "budget": "free_only",
+  "external_actions_require_approval": true,
+  "firecrawl_enabled": false,
+  "email_send_enabled": false,
+  "file_delete_enabled": false,
+  "note": "Bu mobil prototip gerçek ajan çalıştırmaz; görev ve onay kayıtlarını cihazın tarayıcısında saklar."
+}

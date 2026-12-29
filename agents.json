@@ -1,0 +1,142 @@
+[
+  {
+    "id": "orchestrator",
+    "name": "Orkestratör",
+    "team": "Yönetim",
+    "status": "active",
+    "description": "Görevleri anlar, alt görevlere böler ve uygun ajanlara yönlendirir."
+  },
+  {
+    "id": "researcher",
+    "name": "Araştırmacı",
+    "team": "Araştırma",
+    "status": "active",
+    "description": "Kaynakları inceler, araştırma sorularını ve bulguları düzenler."
+  },
+  {
+    "id": "document",
+    "name": "Doküman Ajanı",
+    "team": "Üretim",
+    "status": "active",
+    "description": "Dosya, metin, rapor ve belge taslakları üzerinde çalışır."
+  },
+  {
+    "id": "auditor",
+    "name": "Denetçi",
+    "team": "Kontrol",
+    "status": "active",
+    "description": "Çıktıları, kuralları ve onay gerekliliklerini kontrol eder."
+  },
+  {
+    "id": "project_manager",
+    "name": "Proje Yöneticisi",
+    "team": "Yönetim",
+    "status": "planned",
+    "description": "İşleri ve ilerlemeyi takip eder."
+  },
+  {
+    "id": "communication",
+    "name": "İletişim Ajanı",
+    "team": "Yönetim",
+    "status": "planned",
+    "description": "İletişim taslakları hazırlar."
+  },
+  {
+    "id": "data",
+    "name": "Veri Ajanı",
+    "team": "Araştırma",
+    "status": "planned",
+    "description": "Verileri düzenler ve analiz için hazırlar."
+  },
+  {
+    "id": "memory",
+    "name": "Hafıza Ajanı",
+    "team": "Araştırma",
+    "status": "planned",
+    "description": "Onaylı proje bilgisini düzenler."
+  },
+  {
+    "id": "software",
+    "name": "Yazılım Ajanı",
+    "team": "Teknik",
+    "status": "planned",
+    "description": "Kod ve teknik taslaklar üretir."
+  },
+  {
+    "id": "testing",
+    "name": "Test Ajanı",
+    "team": "Teknik",
+    "status": "planned",
+    "description": "Test senaryoları ve hata kontrolleri hazırlar."
+  },
+  {
+    "id": "system",
+    "name": "Sistem Ajanı",
+    "team": "Teknik",
+    "status": "planned",
+    "description": "Çalışma ortamı ve sistem tasarımını ele alır."
+  },
+  {
+    "id": "web",
+    "name": "Web Ajanı",
+    "team": "Araştırma",
+    "status": "planned",
+    "description": "İzin verilen web kaynaklarını araştırır."
+  },
+  {
+    "id": "analysis",
+    "name": "Analiz Ajanı",
+    "team": "Analiz",
+    "status": "planned",
+    "description": "Bulguları karşılaştırır ve anlamlandırır."
+  },
+  {
+    "id": "finance",
+    "name": "Finans Ajanı",
+    "team": "Analiz",
+    "status": "planned",
+    "description": "Finansal verileri ve hesaplamaları inceler."
+  },
+  {
+    "id": "strategy",
+    "name": "Strateji Ajanı",
+    "team": "Analiz",
+    "status": "planned",
+    "description": "Seçenekleri ve yol haritalarını değerlendirir."
+  },
+  {
+    "id": "reporting",
+    "name": "Raporlama Ajanı",
+    "team": "Üretim",
+    "status": "planned",
+    "description": "Sonuçları rapor formatına dönüştürür."
+  },
+  {
+    "id": "security",
+    "name": "Güvenlik Ajanı",
+    "team": "Kontrol",
+    "status": "planned",
+    "description": "Güvenlik ve gizlilik risklerini kontrol eder."
+  },
+  {
+    "id": "ethics",
+    "name": "Etik Ajanı",
+    "team": "Kontrol",
+    "status": "planned",
+    "description": "Etik ve kullanım sınırlarını gözden geçirir."
+  },
+  {
+    "id": "final_check",
+    "name": "Son Kontrol Ajanı",
+    "team": "Kontrol",
+    "status": "planned",
+    "description": "Teslim öncesi son kalite kontrolünü yapar."
+  },
+  {
+    "id": "coordinator",
+    "name": "Koordinasyon Ajanı",
+    "team": "Yönetim",
+    "status": "planned",
+    "description": "Ajanlar arası iş akışını koordine eder."
+  }
+]

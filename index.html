@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><link rel="manifest" href="manifest.webmanifest">
+<title>Mercek • Mobil Kontrol</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--line:#293a55;--muted:#9aabc3;--text:#f2f6fc;--accent:#8bb8ff;--good:#77d6ae;--warn:#f3c779;--bad:#ff9292}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101d31,#0b1220 45%);font:15px system-ui,-apple-system,sans-serif;color:var(--text);min-height:100vh}
+main{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+header{padding:24px 2px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;gap:11px;align-items:center}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8bb8ff,#a88bff);display:grid;place-items:center;color:#0b1220;font-weight:900;font-size:22px}
+h1{font-size:23px;margin:0;letter-spacing:.2px} .sub{color:var(--muted);font-size:12px;margin-top:2px}
+.pill{border:1px solid #34516f;background:#172b43;color:#b9d8ff;border-radius:99px;padding:7px 10px;font-size:11px;white-space:nowrap}
+.hero{background:linear-gradient(130deg,#1c3553,#17243a);border:1px solid #35506e;border-radius:20px;padding:18px;margin-bottom:16px}
+.hero h2{font-size:18px;margin:0 0 7px}.hero p{color:#c0cee0;margin:0;line-height:1.5;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 18px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 14px;padding-bottom:3px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 13px;border-radius:12px;font-weight:650;white-space:nowrap}.tab.active{background:#243c5b;color:white;border-color:#5277a3}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px}
+h3{font-size:16px;margin:0 0 13px}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+label{display:block;color:#c6d3e4;font-size:12px;margin:12px 0 6px}
+input,textarea,select{width:100%;border:1px solid #344862;border-radius:11px;background:#0d1726;color:var(--text);padding:12px;font:inherit;outline:none}
+textarea{min-height:82px;resize:vertical}button{font:inherit;cursor:pointer}.primary{width:100%;background:#8bb8ff;color:#081525;border:0;border-radius:12px;padding:13px;font-weight:800;margin-top:14px}.secondary{background:#21334c;color:#dbe9fa;border:1px solid #38516f;border-radius:10px;padding:9px 11px;font-size:12px}.danger{background:#3a202b;color:#ffc0c0;border-color:#69404a}.good{background:#17372f;color:#b7f1d6;border-color:#2e6857}
+.agentgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.agent{border:1px solid var(--line);background:#0e1929;border-radius:12px;padding:10px;display:flex;gap:8px;align-items:flex-start}.agent input{width:auto;margin:3px 0 0;accent-color:#8bb8ff}.agent strong{font-size:12px;display:block}.agent small{color:var(--muted);font-size:10px}.tag{font-size:10px;color:var(--good)}
+.task{padding:12px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0}.taskhead{display:flex;justify-content:space-between;gap:10px}.task strong{font-size:13px}.task p{font-size:12px;color:var(--muted);margin:5px 0 8px;line-height:1.4}.status{font-size:10px;border-radius:99px;padding:4px 8px;height:max-content;background:#28364a;color:#d6e4f5}.status.wait{background:#46371f;color:#f6d79a}.status.done{background:#18392f;color:#a8ebca}.actions{display:flex;gap:7px;flex-wrap:wrap}
+.empty{padding:22px 8px;text-align:center;color:var(--muted);font-size:12px}
+.notice{border-left:3px solid var(--warn);padding:9px 11px;background:#2b261b;border-radius:7px;color:#e9d5a9;font-size:11px;line-height:1.45;margin-top:12px}
+footer{text-align:center;color:#71839c;font-size:10px;padding:15px}
+@media(max-width:420px){.agentgrid{grid-template-columns:1fr}.pill{font-size:10px}.stats{gap:6px}.stat{padding:10px}}
+</style></head>
+<body><main>
+<header><div class="logo"><div class="mark">M</div><div><h1>MERCEK</h1><div class="sub">Kişisel yapay zekâ merkezi</div></div></div><span class="pill">TELEFON SÜRÜMÜ · V1</span></header>
+<section class="hero"><h2>Kontrol sende.</h2><p>Mercek önce görev planını hazırlar. Sen onaylamadan hiçbir dış işlem yapılmaz. Bu sürüm görev ve onay akışını cihazında yerel olarak gösterir.</p></section>
+<div class="stats"><div class="stat"><b id="total">0</b><span>Toplam görev</span></div><div class="stat"><b id="pending">0</b><span>Onay bekleyen</span></div><div class="stat"><b>4/20</b><span>İlk aşama ajanları</span></div></div>
+<nav class="tabs"><button class="tab active" data-tab="new">Yeni görev</button><button class="tab" data-tab="tasks">Görevlerim</button><button class="tab" data-tab="agents">Ajanlar</button><button class="tab" data-tab="rules">Güvenlik</button></nav>
+<section id="new" class="view">
+<div class="panel"><h3>Yeni görev oluştur</h3><label for="taskTitle">Görev başlığı</label><input id="taskTitle" placeholder="Örn. Bir konuyu araştır ve raporla"><label for="taskDesc">Ne yapılmasını istiyorsun?</label><textarea id="taskDesc" placeholder="İstediğin sonucu açıkla..."></textarea><label>Görev ekibi</label><div class="agentgrid" id="agentChoices"></div><button class="primary" id="create">Plan taslağı oluştur</button><div class="notice">Görev kaydı yalnızca bu tarayıcıda saklanır. Oluştur düğmesi gerçek bir ajanı çalıştırmaz; onay bekleyen bir plan taslağı oluşturur.</div></div>
+</section>
+<section id="tasks" class="view" hidden><div class="panel"><h3>Görev kayıtları</h3><div id="taskList" class="muted"></div></div></section>
+<section id="agents" class="view" hidden><div class="panel"><h3>Ajan kadrosu</h3><p class="muted">İlk geliştirme aşamasında dört rol tanımlı. Diğer ajanlar tasarım aşamasında.</p><div id="agentList"></div></div></section>
+<section id="rules" class="view" hidden><div class="panel"><h3>Güvenlik ve izinler</h3><div class="task"><strong>Ücretsiz kullanım</strong><p>Ücretli servis, abonelik veya kredi tüketen işlem varsayılan olarak kapalı.</p></div><div class="task"><strong>Önce onay</strong><p>Mercek planı gösterir; sen onaylamadan işlem başlatılmaz.</p></div><div class="task"><strong>Dış işlemler</strong><p>E-posta gönderme, dosya silme/değiştirme ve dış sistemlerde değişiklik ayrıca onay gerektirir.</p></div><div class="task"><strong>Firecrawl</strong><p>Entegrasyon kapalı. Kredi tüketen hiçbir çağrı yapılmaz.</p></div><div class="notice">Bu panel bir prototiptir. Onay düğmesi yalnızca bu cihazdaki görev kaydının durumunu değiştirir; dış dünyada işlem yapmaz.</div></div></section>
+<footer>MERCEK · Ücretsiz geliştirme prototipi · Veriler bu tarayıcıda tutulur</footer>
+</main>
+<script>
+const agents = [{"id": "orchestrator", "name": "Orkestratör", "team": "Yönetim", "status": "active", "description": "Görevleri anlar, alt görevlere böler ve uygun ajanlara yönlendirir."}, {"id": "researcher", "name": "Araştırmacı", "team": "Araştırma", "status": "active", "description": "Kaynakları inceler, araştırma sorularını ve bulguları düzenler."}, {"id": "document", "name": "Doküman Ajanı", "team": "Üretim", "status": "active", "description": "Dosya, metin, rapor ve belge taslakları üzerinde çalışır."}, {"id": "auditor", "name": "Denetçi", "team": "Kontrol", "status": "active", "description": "Çıktıları, kuralları ve onay gerekliliklerini kontrol eder."}, {"id": "project_manager", "name": "Proje Yöneticisi", "team": "Yönetim", "status": "planned", "description": "İşleri ve ilerlemeyi takip eder."}, {"id": "communication", "name": "İletişim Ajanı", "team": "Yönetim", "status": "planned", "description": "İletişim taslakları hazırlar."}, {"id": "data", "name": "Veri Ajanı", "team": "Araştırma", "status": "planned", "description": "Verileri düzenler ve analiz için hazırlar."}, {"id": "memory", "name": "Hafıza Ajanı", "team": "Araştırma", "status": "planned", "description": "Onaylı proje bilgisini düzenler."}, {"id": "software", "name": "Yazılım Ajanı", "team": "Teknik", "status": "planned", "description": "Kod ve teknik taslaklar üretir."}, {"id": "testing", "name": "Test Ajanı", "team": "Teknik", "status": "planned", "description": "Test senaryoları ve hata kontrolleri hazırlar."}, {"id": "system", "name": "Sistem Ajanı", "team": "Teknik", "status": "planned", "description": "Çalışma ortamı ve sistem tasarımını ele alır."}, {"id": "web", "name": "Web Ajanı", "team": "Araştırma", "status": "planned", "description": "İzin verilen web kaynaklarını araştırır."}, {"id": "analysis", "name": "Analiz Ajanı", "team": "Analiz", "status": "planned", "description": "Bulguları karşılaştırır ve anlamlandırır."}, {"id": "finance", "name": "Finans Ajanı", "team": "Analiz", "status": "planned", "description": "Finansal verileri ve hesaplamaları inceler."}, {"id": "strategy", "name": "Strateji Ajanı", "team": "Analiz", "status": "planned", "description": "Seçenekleri ve yol haritalarını değerlendirir."}, {"id": "reporting", "name": "Raporlama Ajanı", "team": "Üretim", "status": "planned", "description": "Sonuçları rapor formatına dönüştürür."}, {"id": "security", "name": "Güvenlik Ajanı", "team": "Kontrol", "status": "planned", "description": "Güvenlik ve gizlilik risklerini kontrol eder."}, {"id": "ethics", "name": "Etik Ajanı", "team": "Kontrol", "status": "planned", "description": "Etik ve kullanım sınırlarını gözden geçirir."}, {"id": "final_check", "name": "Son Kontrol Ajanı", "team": "Kontrol", "status": "planned", "description": "Teslim öncesi son kalite kontrolünü yapar."}, {"id": "coordinator", "name": "Koordinasyon Ajanı", "team": "Yönetim", "status": "planned", "description": "Ajanlar arası iş akışını koordine eder."}];
+const $ = id => document.getElementById(id);
+const storeKey = "mercek_mobile_tasks_v1";
+let tasks = [];
+try { tasks = JSON.parse(localStorage.getItem(storeKey) || "[]"); } catch(e) { tasks=[]; }
+const save = () => { localStorage.setItem(storeKey, JSON.stringify(tasks)); render(); };
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function statusText(s){return s==="pending"?"Onay bekliyor":s==="approved"?"Onaylandı":s==="rejected"?"Reddedildi":"Tamamlandı";}
+function render(){
+ $("total").textContent=tasks.length;
+ $("pending").textContent=tasks.filter(t=>t.status==="pending").length;
+ $("taskList").innerHTML=tasks.length?tasks.slice().reverse().map(t=>`<div class="task"><div class="taskhead"><strong>${esc(t.title)}</strong><span class="status ${t.status==="pending"?"wait":t.status==="approved"?"done":""}">${statusText(t.status)}</span></div><p>${esc(t.description)}</p><p><b>Ajanlar:</b> ${t.agentNames.map(esc).join(", ")}</p><p><b>Plan:</b> Görevi incele → ilgili ajanlarla çalış → sonucu denetle → sana sun.</p><div class="actions">${t.status==="pending"?`<button class="secondary good" onclick="updateTask('${t.id}','approved')">Planı onayla</button><button class="secondary danger" onclick="updateTask('${t.id}','rejected')">Reddet</button>`:""}<button class="secondary danger" onclick="deleteTask('${t.id}')">Kaydı sil</button></div></div>`).join(""):'<div class="empty">Henüz görev yok. Yeni görev sekmesinden başlayabilirsin.</div>';
+}
+window.updateTask=(id,status)=>{tasks=tasks.map(t=>t.id===id?{...t,status}:t);save();};
+window.deleteTask=id=>{if(confirm("Bu görev kaydını bu cihazdan silmek istiyor musun?")){tasks=tasks.filter(t=>t.id!==id);save();}};
+$("agentChoices").innerHTML=agents.map(a=>`<label class="agent"><input type="checkbox" value="${a.id}" ${a.status==="active"?"checked":""}><span><strong>${a.name}</strong><small>${a.description}</small></span></label>`).join("");
+$("agentList").innerHTML=agents.map(a=>`<div class="task"><div class="taskhead"><strong>${a.name}</strong><span class="tag">${a.status==="active"?"İlk aşama":"Planlandı"}</span></div><p>${a.description}</p></div>`).join("");
+$("create").addEventListener("click",()=>{
+ const title=$("taskTitle").value.trim(), description=$("taskDesc").value.trim();
+ const selected=[...document.querySelectorAll("#agentChoices input:checked")].map(x=>agents.find(a=>a.id===x.value));
+ if(!title||!description){alert("Lütfen görev başlığını ve açıklamasını yaz.");return;}
+ if(!selected.length){alert("En az bir ajan seç.");return;}
+ tasks.push({id:String(Date.now()),title,description,agentIds:selected.map(a=>a.id),agentNames:selected.map(a=>a.name),status:"pending",createdAt:new Date().toISOString()});
+ $("taskTitle").value="";$("taskDesc").value="";save();showTab("tasks");
+});
+function showTab(name){document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!==name);document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+render();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+</script></body></html>
